@@ -298,13 +298,23 @@ export class AgarCubeSim {
 
     const shouldSample = forceSeries || extra.didStep
     if (shouldSample) {
-      // sample at most every ~0.05 min to keep chart light
+      // Sample frequently enough to show differences for small cubes.
+      // Cap history length rather than sampling too sparsely.
+      const minSampleMin = Math.max(params.dtSec / 60, 0.001)
       const lastT = this._seriesT.length ? this._seriesT[this._seriesT.length - 1] : -Infinity
-      if (this.tMin - lastT >= 0.05 || this._seriesT.length === 0) {
+      if (this.tMin - lastT >= minSampleMin || this._seriesT.length === 0) {
         this._seriesT.push(Number(this.tMin.toFixed(3)))
         this._seriesPinkA.push(pinks[0])
         this._seriesPinkB.push(pinks[1])
         this._seriesPinkC.push(pinks[2])
+
+        const maxPoints = 2000
+        if (this._seriesT.length > maxPoints) {
+          this._seriesT.shift()
+          this._seriesPinkA.shift()
+          this._seriesPinkB.shift()
+          this._seriesPinkC.shift()
+        }
 
         if (this._chartVolume) {
           this._chartVolume.data.labels = this._seriesT

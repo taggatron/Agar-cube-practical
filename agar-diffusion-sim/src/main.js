@@ -65,7 +65,7 @@ document.querySelector('#app').innerHTML = `
           <div>
             <label>
               Animation speed
-              <input id="speed" type="range" min="0.25" max="20" step="0.25" value="18" />
+              <input id="speed" type="range" min="0.25" max="20" step="0.25" value="10" />
             </label>
           </div>
         </div>
